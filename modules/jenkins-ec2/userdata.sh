@@ -3,7 +3,7 @@ set -euxo pipefail
 
 # Update system and install prerequisites
 dnf update -y
-dnf install -y java-21-amazon-corretto git docker wget
+dnf install -y java-21-amazon-corretto git docker wget awscli-2
 
 # Install Jenkins repository
 wget -O /etc/yum.repos.d/jenkins.repo \
@@ -36,6 +36,7 @@ systemctl enable docker
 systemctl start docker
 
 usermod -aG docker jenkins
+systemctl restart docker
 
 # Start Jenkins
 systemctl daemon-reload
