@@ -1,0 +1,20 @@
+jenkins:
+  systemMessage: "Jenkins configured automatically by Terraform"
+
+jobs:
+  - script: >
+      pipelineJob('devops-demo-pipeline') {
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/hariprasandsivasamy018-ctrl/devops-demo-app.git')
+                }
+                branch('*/master')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }

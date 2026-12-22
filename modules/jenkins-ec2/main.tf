@@ -37,7 +37,10 @@ resource "aws_instance" "jenkins" {
 
   iam_instance_profile = aws_iam_instance_profile.jenkins_profile.name
 
-  user_data = file("${path.module}/userdata.sh")
+  user_data = templatefile("${path.module}/userdata.sh", {
+    plugins_b64      = base64encode(file("${path.module}/jenkins/plugins.txt"))
+    jenkins_yaml_b64 = base64encode(file("${path.module}/jenkins/jenkins.yaml"))
+  })
 
   key_name = var.key_name != "" ? var.key_name : null
 
