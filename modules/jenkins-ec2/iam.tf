@@ -1,6 +1,4 @@
-
-
-resource "aws_iam_role" "jenkins_role" {
+resource "aws_iam_role" "jenkins" {
   name = "${var.project_name}-jenkins-role"
 
   assume_role_policy = jsonencode({
@@ -15,36 +13,12 @@ resource "aws_iam_role" "jenkins_role" {
   })
 }
 
-resource "aws_iam_role_policy" "ecr_policy" {
-  name = "${var.project_name}-ecr-policy"
-  role = aws_iam_role.jenkins_role.id
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect   = "Allow"
-        Action   = ["ecr:GetAuthorizationToken"]
-        Resource = "*"
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "ecr:BatchCheckLayerAvailability",
-          "ecr:CompleteLayerUpload",
-          "ecr:InitiateLayerUpload",
-          "ecr:PutImage",
-          "ecr:UploadLayerPart",
-          "ecr:BatchGetImage",
-          "ecr:GetDownloadUrlForLayer"
-        ]
-        Resource = var.ecr_repository_arn
-      }
-    ]
-  })
+resource "aws_iam_role_policy_attachment" "ecr" {
+  role       = aws_iam_role.jenkins.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
 }
 
-resource "aws_iam_instance_profile" "jenkins_profile" {
+resource "aws_iam_instance_profile" "jenkins" {
   name = "${var.project_name}-jenkins-profile"
-  role = aws_iam_role.jenkins_role.name
+  role = aws_iam_role.jenkins.name
 }
