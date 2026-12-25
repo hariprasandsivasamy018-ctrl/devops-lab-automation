@@ -1,4 +1,4 @@
-#resource "aws_iam_role" "jenkins" {
+resource "aws_iam_role" "jenkins" {
   name = "${var.project_name}-jenkins-role"
 
   assume_role_policy = jsonencode({
